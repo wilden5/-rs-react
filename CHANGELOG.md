@@ -1,1 +1,23 @@
 # Decision log — Weather Dashboard (Task 1)
+
+## 2026-12-08 — State tool for the saved-locations collection: `useReducer`
+
+- **Did:** First decision point (Feature 4) resolved before any implementation; baseline verified green (`pnpm test` 1 passed, `pnpm lint` 0 errors, `pnpm format` clean).
+- **Options considered:** `useState` with `SavedLocation[]` (each update as a pure `setState` function) vs `useReducer` (all transitions — add/remove/refetch lifecycle — as actions through one pure reducer). Criteria weighed: consistency of add/remove/refetch as the collection grows, explicitness of the per-item `idle → loading → success/error` lifecycle, unit-testability of the update logic in isolation (Feature 8 tests it), readability as transitions multiply. Reading pointed to: `docs/hooks.md` → Basic Hooks (`useState`) and Advanced Hooks (`useReducer`).
+- **Decision & justification:** Chose `useReducer` — student's own words: familiar from Angular (NgRx-style reducers), and re-reading TASK.md he sees it as more flexible for per-item error display and the fetch lifecycle.
+- **Concepts explained:** React's `useReducer` reducer is a pure function `(state, action) => newState` (same idea as NgRx reducers), but side effects (fetch, timers) must stay in `useEffect`, never inside the reducer.
+- **TODO:** Next — Feature 2 (layout, controlled `SearchBar`, units selector), then Feature 3 (fetch + loading/error); reducer implementation comes with Feature 4.
+
+## 2026-12-08 — Pacing: step-by-step, no front-loaded questions
+
+- **Did:** Student asked to work strictly step-by-step and not be questioned about later features ahead of time.
+- **Decision & justification:** Deferred by student — the `useEffect` cleanup decision (AbortController vs ignore-stale flag) will be raised when Feature 3 work actually begins, not before.
+- **TODO:** Only Feature 2 is in scope right now: layout + controlled `SearchBar` + units selector.
+
+## 2026-12-08 — Feature 2: layout + controlled `SearchBar` + units selector
+
+- **Did:** Created `src/types/weather.ts` (`Units`), `src/components/SearchBar.tsx` (controlled input + units `<select>` + submit, all via props callbacks), wired into `App.tsx` with `useState` for `query`/`units` plus a `submittedSearch` state as the future fetch trigger. Verified: `pnpm test` 1 passed, `pnpm lint` 0 errors, `pnpm format` clean (after one `format:fix` run).
+- **Options considered:** Container/presentational split — `App` holds state, `SearchBar` is props-only and knows nothing about the network (student sketched this plan himself).
+- **Decision & justification:** Student's own plan: App as the state container, events flow up through `onQueryChange`/`onUnitChange`/`onSubmit` — keeps `SearchBar` reusable and easy to test in isolation.
+- **Concepts explained:** Controlled input (`value` + `onChange` from props), form submit with `preventDefault`, props-down/events-up; starter placeholder comment in `App.tsx` still to be removed.
+- **TODO:** Student commits his code; next step is Feature 3 (fetch). The `useEffect` cleanup decision stays deferred until Feature 3 begins.
