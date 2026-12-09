@@ -36,4 +36,9 @@
 - **Options considered:** Effect cleanup via `AbortController` (decision logged above) — applied in the hook.
 - **Decision & justification:** Student chose to extract the fetch lifecycle into a custom `useWeather` hook instead of keeping it inline in `App` — student's own words: to clean the App file of extra code; as a bonus the fetch logic is now testable in isolation.
 - **Concepts explained:** AbortError must never reach the UI error state; `response.ok` check before `.json()`; empty geocoding `results` means "city not found"; StrictMode's double effect in dev is neutralized by the abort cleanup; `tempC` in `WeatherResult` is °C-only — imperial searches will need conversion when saving (Feature 4).
-- **TODO:** Non-null assertions fixed by student. Still open: `max-lines-per-function` warning in `useWeather` (52 > 50) — student's first fix attempt tripped `react-hooks/set-state-in-effect` (synchronous setState in the effect body); correct pattern explained in chat: move the geocode→forecast orchestration into the API layer as one async function that returns data or throws, keep `setState` only inside async `.then/.catch` callbacks. Next: Feature 4 (saved locations via `useReducer`).
+- **TODO:** Non-null assertions fixed by student. Next: Feature 4 (saved locations via `useReducer`).
+
+## 2026-12-08 — Note: `max-lines-per-function` warning left as-is
+
+- **Did:** `pnpm lint` reports 1 warning (`useWeather` is 52 lines, max 50). Student attempted a fix, it tripped `react-hooks/set-state-in-effect`, the correct pattern (move geocode→forecast orchestration into the API layer, keep `setState` in async callbacks only) was explained — student then explicitly declined to fix it.
+- **Decision & justification:** Declined by student — warning intentionally left in place; student's words: "I'm not going to fix this". Note: `oxlint` exits 0 on warnings, so `pnpm lint` / CI stay green; the repo's clean-lint standard is knowingly waived here by the student.
