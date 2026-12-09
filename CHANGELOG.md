@@ -29,3 +29,11 @@
 - **Decision & justification:** Chose `AbortController` — student's own words: it actually cancels the unnecessary network request, and the `signal` is already threaded through the API functions.
 - **Concepts explained:** In the effect's `catch`, an abort must not land in the UI error state — check `error.name === 'AbortError'` (or `controller.signal.aborted`) and return silently, so the console and the error UI stay clean.
 - **TODO:** Implement Feature 3 micro-steps 3.1–3.6 (types, `src/api/openMeteo.ts`, App state, effect, result UI, checks + commit).
+
+## 2026-12-08 — Feature 3: fetch + loading/error via `useWeather` hook
+
+- **Did:** API layer `src/api/openMeteo.ts` (`searchCity` + `fetchCurrentWeather`, both accept `AbortSignal`, wrap network errors with `cause`, check `response.ok`, empty geocode results → `null` = "not found"). Student extracted the search effect + `status/data/error` state into a custom hook `src/hooks/useWeather.ts` (AbortController cleanup, AbortError swallowed). `App.tsx` renders idle / loading / error (`role="alert"`) / success. Verified: `pnpm test` 1 passed, `pnpm format` clean, `pnpm lint` 0 errors + 1 open warning (`max-lines-per-function`: `useWeather` is 52 lines, max 50).
+- **Options considered:** Effect cleanup via `AbortController` (decision logged above) — applied in the hook.
+- **Decision & justification:** Student chose to extract the fetch lifecycle into a custom `useWeather` hook instead of keeping it inline in `App` — justification owed (asked in chat).
+- **Concepts explained:** AbortError must never reach the UI error state; `response.ok` check before `.json()`; empty geocoding `results` means "city not found"; StrictMode's double effect in dev is neutralized by the abort cleanup; `tempC` in `WeatherResult` is °C-only — imperial searches will need conversion when saving (Feature 4).
+- **TODO:** Fix the `max-lines-per-function` warning in `useWeather` (e.g. move the async load logic out of the effect into a helper function outside the hook); replace `submittedSearch!` non-null assertions with a const captured after the null-guard. Next: Feature 4 (saved locations via `useReducer`).
