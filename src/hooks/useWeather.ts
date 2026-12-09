@@ -22,6 +22,7 @@ export function useWeather(submittedSearch: SubmittedSearch | null) {
       return;
     }
 
+    const search = submittedSearch;
     const controller = new AbortController();
 
     async function loadWeather() {
@@ -29,18 +30,18 @@ export function useWeather(submittedSearch: SubmittedSearch | null) {
       setError(null);
 
       try {
-        const location = await searchCity(submittedSearch!.city, controller.signal);
+        const location = await searchCity(search.city, controller.signal);
 
         if (!location) {
           setStatus('error');
-          setError(`City "${submittedSearch!.city}" not found.`);
+          setError(`City "${search.city}" not found.`);
           return;
         }
 
         const weather = await fetchCurrentWeather(
           location.latitude,
           location.longitude,
-          submittedSearch!.units,
+          search.units,
           controller.signal,
         );
 
