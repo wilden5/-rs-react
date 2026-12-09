@@ -21,3 +21,11 @@
 - **Decision & justification:** Student's own plan: App as the state container, events flow up through `onQueryChange`/`onUnitChange`/`onSubmit` — keeps `SearchBar` reusable and easy to test in isolation.
 - **Concepts explained:** Controlled input (`value` + `onChange` from props), form submit with `preventDefault`, props-down/events-up; starter placeholder comment in `App.tsx` still to be removed.
 - **TODO:** Student commits his code; next step is Feature 3 (fetch). The `useEffect` cleanup decision stays deferred until Feature 3 begins.
+
+## 2026-12-08 — `useEffect` cleanup strategy: `AbortController`
+
+- **Did:** Second decision point, raised when Feature 3 (fetch in `useEffect`) began, resolved before the effect was written.
+- **Options considered:** A — `AbortController` (cleanup calls `controller.abort()`, in-flight request is physically cancelled; aborted fetch throws `AbortError` which must be distinguished and swallowed) vs B — ignore-stale flag (request completes but result is discarded via `ignore = true`). Criteria: no setState after unmount, no duplicate requests under StrictMode double-effect, clean console, readability. Reading: `docs/hooks.md` → `useEffect` + overreacted "Common Mistakes with React Hooks".
+- **Decision & justification:** Chose `AbortController` — student's own words: it actually cancels the unnecessary network request, and the `signal` is already threaded through the API functions.
+- **Concepts explained:** In the effect's `catch`, an abort must not land in the UI error state — check `error.name === 'AbortError'` (or `controller.signal.aborted`) and return silently, so the console and the error UI stay clean.
+- **TODO:** Implement Feature 3 micro-steps 3.1–3.6 (types, `src/api/openMeteo.ts`, App state, effect, result UI, checks + commit).
