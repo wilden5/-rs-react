@@ -44,3 +44,10 @@
 
 - **Did:** `pnpm lint` reports 1 warning (`useWeather` is 52 lines, max 50). Student attempted a fix, it tripped `react-hooks/set-state-in-effect`, the correct pattern (move geocode→forecast orchestration into the API layer, keep `setState` in async callbacks only) was explained — student then explicitly declined to fix it.
 - **Decision & justification:** Declined by student — warning intentionally left in place; student's words: "I'm not going to fix this". Note: `oxlint` exits 0 on warnings, so `pnpm lint` / CI stay green; the repo's clean-lint standard is knowingly waived here by the student.
+
+## 2026-12-09 — Feature 4, phase A (UI-first): saved-locations UI with mock data
+
+- **Did:** Added `SavedLocation` to `src/types/weather.ts`; new presentational components `WeatherCard.tsx` (current result + Save button) and `SavedLocations.tsx` (list: per-item status, °C/°F display conversion from `tempC`, Remove/Refetch buttons, `role="alert"` on errors); `App` renders them with a 2-item mock. Verified: `pnpm test` 1 passed, `pnpm format` clean, `pnpm lint` 0 errors + 2 known warnings (`useWeather` 53 lines; `App` 65 lines — App should shrink in phase B once logic moves to the reducer).
+- **Decision & justification:** Student chose a UI-first order for Feature 4 — presentational components against mock data first, real state wiring second.
+- **Concepts explained:** `tempC` is stored in Celsius always; display conversion for imperial is `F = C × 9/5 + 32` (and back `C = (F − 32) × 5/9` when saving).
+- **TODO:** Phase B: reducer in `src/state/locationsReducer.ts`, `useReducer` in App, Save dispatch (extend `WeatherData` with latitude/longitude, convert °F→°C when saving imperial), per-item refetch via `useEffect` on `loading` items with AbortController cleanup.
