@@ -9,6 +9,8 @@ export interface SubmittedSearch {
 
 export interface WeatherData {
   cityName: string;
+  latitude: number;
+  longitude: number;
   weather: WeatherResult;
 }
 
@@ -45,7 +47,12 @@ export function useWeather(submittedSearch: SubmittedSearch | null) {
           controller.signal,
         );
 
-        setData({ cityName: location.name, weather });
+        setData({
+          cityName: location.name,
+          latitude: location.latitude,
+          longitude: location.longitude,
+          weather,
+        });
         setStatus('success');
       } catch (err) {
         if (err instanceof DOMException && err.name === 'AbortError') {

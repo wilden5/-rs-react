@@ -1,9 +1,11 @@
 import SearchBar from './components/SearchBar.tsx';
-import { useState } from 'react';
+import { useEffect, useReducer, useState } from 'react';
 import type { SavedLocation, Units } from './types/weather.ts';
 import { type SubmittedSearch, useWeather } from './hooks/useWeather.ts';
 import WeatherCard from './components/WeatherCard.tsx';
 import SavedLocations from './components/SavedLocations.tsx';
+import { locationsReducer } from './state/locationsReducer.ts';
+import { fetchCurrentWeather } from './api/openMeteo.ts';
 
 export function App() {
   const [query, setQuery] = useState('');
@@ -11,26 +13,7 @@ export function App() {
   const [submittedSearch, setSubmittedSearch] = useState<SubmittedSearch | null>(null);
   const { status, data, error } = useWeather(submittedSearch);
 
-  const mockLocations: SavedLocation[] = [
-    {
-      id: '1',
-      name: 'Berlin',
-      latitude: 52.52,
-      longitude: 13.41,
-      units: 'metric',
-      weather: { tempC: 8.4, code: 3, fetchedAt: 1700000000000 },
-      status: 'success',
-    },
-    {
-      id: '2',
-      name: 'Miami',
-      latitude: 25.76,
-      longitude: -80.19,
-      units: 'imperial',
-      status: 'error',
-      error: 'Weather request failed with status 500',
-    },
-  ];
+  const [locations, dispatch] = useReducer(locationsReducer, []);
 
   function handleSearch() {
     if (!query.trim()) {
@@ -40,8 +23,62 @@ export function App() {
   }
 
   function handleSave() {
-    console.log('Saved!' + data?.cityName);
+    if (!data || !submittedSearch) {
+      return;
+    }
+
+    const tempC =
+      submittedSearch.units === 'imperial'
+        ? ((data.weather.tempC - 32) * 5) / 9
+        : data.weather.tempC;
+
+    const location: SavedLocation = {
+      id: crypto.randomUUID(),
+      name: data.cityName,
+      latitude: data.latitude,
+      longitude: data.longitude,
+      units: submittedSearch.units,
+      weather: {
+        ...data.weather,
+        tempC,
+      },
+      status: 'success',
+    };
+    dispatch({ type: 'add', location: location });
   }
+
+  useEffect(() => {
+    const loading = locations.filter((location) => location.status === 'loading');
+
+    if (loading.length === 0) {
+      return;
+    }
+
+    const controller = new AbortController();
+
+    loading.forEach((location) => {
+      fetchCurrentWeather(location.latitude, location.longitude, location.units, controller.signal)
+        .then((weather) => {
+          const tempC =
+            location.units === 'imperial' ? ((weather.tempC - 32) * 5) / 9 : weather.tempC;
+
+          dispatch({ type: 'fetchSuccess', id: location.id, weather: { ...weather, tempC } });
+        })
+        .catch((err) => {
+          if (err instanceof DOMException && err.name === 'AbortError') {
+            return;
+          }
+          dispatch({
+            type: 'fetchError',
+            id: location.id,
+            error: err instanceof Error ? err.message : 'Something went wrong',
+          });
+        });
+    });
+    return () => {
+      controller.abort();
+    };
+  }, [locations]);
 
   return (
     <main>
@@ -66,7 +103,11 @@ export function App() {
           />
         )}
       </section>
-      <SavedLocations locations={mockLocations} onRemove={() => {}} onRefetch={() => {}} />
+      <SavedLocations
+        locations={locations}
+        onRemove={(id) => dispatch({ type: 'remove', id })}
+        onRefetch={(id) => dispatch({ type: 'fetchStart', id })}
+      />
     </main>
   );
 }
