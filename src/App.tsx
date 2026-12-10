@@ -1,7 +1,9 @@
 import SearchBar from './components/SearchBar.tsx';
 import { useState } from 'react';
-import type { Units } from './types/weather.ts';
+import type { SavedLocation, Units } from './types/weather.ts';
 import { type SubmittedSearch, useWeather } from './hooks/useWeather.ts';
+import WeatherCard from './components/WeatherCard.tsx';
+import SavedLocations from './components/SavedLocations.tsx';
 
 export function App() {
   const [query, setQuery] = useState('');
@@ -9,11 +11,36 @@ export function App() {
   const [submittedSearch, setSubmittedSearch] = useState<SubmittedSearch | null>(null);
   const { status, data, error } = useWeather(submittedSearch);
 
+  const mockLocations: SavedLocation[] = [
+    {
+      id: '1',
+      name: 'Berlin',
+      latitude: 52.52,
+      longitude: 13.41,
+      units: 'metric',
+      weather: { tempC: 8.4, code: 3, fetchedAt: 1700000000000 },
+      status: 'success',
+    },
+    {
+      id: '2',
+      name: 'Miami',
+      latitude: 25.76,
+      longitude: -80.19,
+      units: 'imperial',
+      status: 'error',
+      error: 'Weather request failed with status 500',
+    },
+  ];
+
   function handleSearch() {
     if (!query.trim()) {
       return;
     }
     setSubmittedSearch({ city: query.trim(), units });
+  }
+
+  function handleSave() {
+    console.log('Saved!' + data?.cityName);
   }
 
   return (
@@ -31,15 +58,15 @@ export function App() {
         {status === 'loading' && <p>Loading weather...</p>}
         {status === 'error' && <p role="alert">{error}</p>}
         {status === 'success' && data && (
-          <div>
-            <h2>{data.cityName}</h2>
-            <p>
-              Temperature: {data.weather.tempC}°{submittedSearch?.units === 'metric' ? 'C' : 'F'}
-            </p>
-            <p>Weather code: {data.weather.code}</p>
-          </div>
+          <WeatherCard
+            cityName={data.cityName}
+            weather={data.weather}
+            units={submittedSearch!.units}
+            onSave={handleSave}
+          />
         )}
       </section>
+      <SavedLocations locations={mockLocations} onRemove={() => {}} onRefetch={() => {}} />
     </main>
   );
 }
