@@ -15,6 +15,14 @@ export const locationsReducer = (
 
   switch (type) {
     case 'add': {
+      const isDuplicate = state.some(
+        (item) => item.name.toLowerCase() === action.location.name.toLowerCase(),
+      );
+
+      if (isDuplicate) {
+        return state;
+      }
+
       return [...state, action.location];
     }
     case 'remove': {
