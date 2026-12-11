@@ -75,3 +75,11 @@
 - **Decision & justification:** Chose A — student's own words: simpler, less code, errors are handled app-wide, and it's easier to assert the error UI in tests.
 - **Concepts explained:** The Error Boundary is the one allowed class component because hooks cannot catch render errors; `getDerivedStateFromError` renders the fallback, `componentDidCatch` logs the error.
 - **TODO:** Implement `ErrorBoundary` class component + a "simulate error" trigger button; wrap `<App/>` in `main.tsx`; checks + commit. Then Feature 8 (tests, coverage).
+
+## 2026-12-11 — Feature 7: Error Boundary implemented
+
+- **Did:** `src/components/ErrorBoundary.tsx` — class component: `static getDerivedStateFromError()` flips `hasError` to render the fallback ("Something went wrong" + **Try again** button that resets state), `componentDidCatch` logs via `console.error`. Trigger: `Bomb` component that throws during render + "Simulate error" button in `App.tsx`; `<App />` wrapped in `<ErrorBoundary>` in `main.tsx` (whole-app, per the decision above). Verified: `pnpm test` 1 passed, `pnpm format` clean, `pnpm lint` 0 errors (5 warnings, left per student's accepted stance).
+- **Options considered:** Whole-app vs subtree boundary — whole-app chosen and logged above.
+- **Decision & justification:** Student implemented exactly per the logged decision.
+- **Concepts explained:** `getDerivedStateFromError` = render fallback, `componentDidCatch` = log; the class component is allowed only here because hooks can't catch render errors.
+- **TODO:** Feature 8 — Vitest + RTL tests (reducer, `useLocalStorage`, components, boundary fallback), network mocked via `vi.mock` of the api module; coverage bar ≥80% statements is enforced in `vite.config.ts`. Note for tests: React logs caught errors to console — silence `console.error` in the boundary test.
