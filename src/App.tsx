@@ -1,18 +1,24 @@
 import SearchBar from './components/SearchBar.tsx';
-import { useReducer, useState } from 'react';
+import { useState } from 'react';
 import type { SavedLocation, Units } from './types/weather.ts';
 import { type SubmittedSearch, useWeather } from './hooks/useWeather.ts';
 import WeatherCard from './components/WeatherCard.tsx';
 import SavedLocations from './components/SavedLocations.tsx';
-import { locationsReducer } from './state/locationsReducer.ts';
 import { useLocationsRefetch } from './hooks/useLocationsRefetch.ts';
+import { useLocalStorage } from './hooks/useLocalStorage.ts';
+import { type LocationsAction, locationsReducer } from './state/locationsReducer.ts';
 
 export function App() {
   const [query, setQuery] = useState('');
   const [units, setUnits] = useState<Units>('metric');
   const [submittedSearch, setSubmittedSearch] = useState<SubmittedSearch | null>(null);
   const { status, data, error } = useWeather(submittedSearch);
-  const [locations, dispatch] = useReducer(locationsReducer, []);
+  const [locations, setLocations] = useLocalStorage<SavedLocation[]>(
+    'weather-dashboard:savedLocations',
+    [],
+  );
+  const dispatch = (action: LocationsAction) =>
+    setLocations((prev) => locationsReducer(prev, action));
 
   useLocationsRefetch(locations, dispatch);
 
