@@ -59,3 +59,11 @@
 - **Decision & justification:** `useReducer` for the collection and AbortController cleanup per the decisions logged 2026-12-09; student drove the implementation end to end.
 - **Concepts explained:** Reducer stays pure — id/timestamps are created at the dispatch site, never inside the reducer (keeps it unit-testable for Feature 8). Effect loop safety: once `fetchSuccess`/`fetchError` lands, no item remains `loading`, so the effect goes idle.
 - **TODO:** Cosmetic: `submittedSearch!.units` at `App.tsx:69` still uses a non-null assertion (safe inside the success branch). Next: Feature 5 — `useLocalStorage` persistence.
+
+## 2026-12-11 — Feature 5: persistence via `useLocalStorage`
+
+- **Did:** `src/hooks/useLocalStorage.ts` — generic `useLocalStorage<T>(key, initialValue)`: lazy `useState` initializer reads/parses localStorage once at mount (try/catch → `initialValue` fallback on missing/corrupt data), `setValue` accepts a plain value or an updater function, persists via `setItem` in try/catch, returns `[value, setValue] as const`. `App.tsx` uses `useLocalStorage<SavedLocation[]>('weather-dashboard:savedLocations', [])` plus a `dispatch` wrapper that runs the pure `locationsReducer` inside the updater — all existing dispatch call sites unchanged. Verified: `pnpm test` 1 passed, `pnpm format` clean, `pnpm lint` 0 errors (warnings left per student's accepted stance).
+- **Options considered:** Persisting via a separate `useEffect` that writes to localStorage vs routing the state through the hook — chose the hook because TASK.md requires persistence in a reusable custom hook, not inline.
+- **Decision & justification:** Student implemented the generic hook + dispatch wrapper; consistent with TASK.md's reusability requirement and keeps the reducer pure.
+- **Concepts explained:** Lazy `useState(() => ...)` initializer runs once per mount; localStorage stores strings only (hence JSON); try/catch around get/set because storage can be unavailable or full; updater-function form of setState so the reducer always sees the latest state.
+- **TODO:** Feature 6 is effectively already covered — search fetch lives in `useWeather`, per-item refetch in `useLocationsRefetch`, both via `useEffect` with AbortController cleanup. Next: Feature 7 — Error Boundary.
