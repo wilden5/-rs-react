@@ -67,3 +67,11 @@
 - **Decision & justification:** Student implemented the generic hook + dispatch wrapper; consistent with TASK.md's reusability requirement and keeps the reducer pure.
 - **Concepts explained:** Lazy `useState(() => ...)` initializer runs once per mount; localStorage stores strings only (hence JSON); try/catch around get/set because storage can be unavailable or full; updater-function form of setState so the reducer always sees the latest state.
 - **TODO:** Feature 6 is effectively already covered — search fetch lives in `useWeather`, per-item refetch in `useLocationsRefetch`, both via `useEffect` with AbortController cleanup. Next: Feature 7 — Error Boundary.
+
+## 2026-12-11 — Error Boundary design: wrap the whole app
+
+- **Did:** Feature 7 design decision raised (after student watched error-boundary videos) and resolved before implementation.
+- **Options considered:** A — boundary around the whole app in `main.tsx` (fallback replaces the entire UI) vs B — boundary around a subtree only (e.g. just the results section). Fallback: plain message vs message + recovery button. Criteria weighed: blast radius when an error fires, user recovery path, what gets logged vs surfaced, ease of asserting in tests. Reading: `docs/README.md` → react.dev Error Boundary (`getDerivedStateFromError` / `componentDidCatch`).
+- **Decision & justification:** Chose A — student's own words: simpler, less code, errors are handled app-wide, and it's easier to assert the error UI in tests.
+- **Concepts explained:** The Error Boundary is the one allowed class component because hooks cannot catch render errors; `getDerivedStateFromError` renders the fallback, `componentDidCatch` logs the error.
+- **TODO:** Implement `ErrorBoundary` class component + a "simulate error" trigger button; wrap `<App/>` in `main.tsx`; checks + commit. Then Feature 8 (tests, coverage).
