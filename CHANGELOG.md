@@ -83,3 +83,11 @@
 - **Decision & justification:** Student implemented exactly per the logged decision.
 - **Concepts explained:** `getDerivedStateFromError` = render fallback, `componentDidCatch` = log; the class component is allowed only here because hooks can't catch render errors.
 - **TODO:** Feature 8 — Vitest + RTL tests (reducer, `useLocalStorage`, components, boundary fallback), network mocked via `vi.mock` of the api module; coverage bar ≥80% statements is enforced in `vite.config.ts`. Note for tests: React logs caught errors to console — silence `console.error` in the boundary test.
+
+## 2026-12-11 — Testing strategy: behavioral tests (Vitest + RTL + userEvent, network mocked)
+
+- **Did:** Feature 8 strategy decision raised and resolved before writing tests.
+- **Options considered:** A — behavioral tests: pure-logic unit tests (reducer, `useLocalStorage`) + user-flow tests via RTL/`userEvent` (search → weather shown, save → list, refetch, boundary fallback), with `src/api/openMeteo.ts` mocked via `vi.mock` so no real network runs; vs B — component smoke tests only. Criteria: coverage bar ≥80% statements is enforced in `vite.config.ts` (B likely can't reach it); TASK.md wants user-visible behavior asserted, not internals; no real network in tests. Reading: `docs/README.md` → Vitest / React Testing Library.
+- **Decision & justification:** Chose A — student's own words: these will surely cover the required 80%.
+- **Concepts explained:** Assert behavior via role-based queries (`getByRole`/`findByRole`), not implementation details; mock at the module boundary (the api layer), not `fetch` globally; `userEvent` over `fireEvent` for realistic interactions.
+- **TODO:** Write tests: `locationsReducer.test.ts`, `useLocalStorage.test.ts` (via `renderHook`), `SearchBar`/`SavedLocations` component tests, `ErrorBoundary` fallback test (silence `console.error`), `App.test.tsx` flows with mocked api; then `pnpm coverage` must pass thresholds.
