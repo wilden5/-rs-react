@@ -8,6 +8,10 @@ import { useLocationsRefetch } from './hooks/useLocationsRefetch.ts';
 import { useLocalStorage } from './hooks/useLocalStorage.ts';
 import { type LocationsAction, locationsReducer } from './state/locationsReducer.ts';
 
+function Bomb(): never {
+  throw new Error('Simulated render error');
+}
+
 export function App() {
   const [query, setQuery] = useState('');
   const [units, setUnits] = useState<Units>('metric');
@@ -19,6 +23,7 @@ export function App() {
   );
   const dispatch = (action: LocationsAction) =>
     setLocations((prev) => locationsReducer(prev, action));
+  const [crash, setCrash] = useState(false);
 
   useLocationsRefetch(locations, dispatch);
 
@@ -82,6 +87,8 @@ export function App() {
         onRemove={(id) => dispatch({ type: 'remove', id })}
         onRefetch={(id) => dispatch({ type: 'fetchStart', id })}
       />
+      <button onClick={() => setCrash(true)}>Simulate error</button>
+      {crash && <Bomb />}
     </main>
   );
 }
