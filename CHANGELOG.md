@@ -97,3 +97,10 @@
 - **Did:** `src/state/locationsReducer.test.ts` — 6 tests covering all five actions plus the duplicate-`add` guard; `src/hooks/useLocalStorage.test.ts` — 4 tests via `renderHook`: initial value, persistence to localStorage, updater-function form, corrupt-JSON fallback (with `localStorage.clear()` between tests). 11/11 tests passing. Note: a stub `src/components/SearchBar.test.tsx` with an empty `describe` currently fails the run ("No test found in suite") — to be filled in step 3.
 - **Concepts explained:** Pure functions are tested by direct call + `toEqual`, no rendering; hooks are tested with `renderHook` + `act`; jsdom provides a real localStorage in tests.
 - **TODO:** Step 3 — component tests (`SearchBar`, `SavedLocations`, `ErrorBoundary`).
+
+## 2026-12-11 — Feature 8 complete: 28 behavioral tests, coverage thresholds met
+
+- **Did:** Component tests (`SearchBar` 4, `SavedLocations` 5, `ErrorBoundary` 3 with silenced `console.error`) and `App.test.tsx` flows with `vi.mock('./api/openMeteo.ts')` — search→weather→save, city-not-found, network error, refetch, boundary trigger. Result: 28/28 tests pass; coverage: statements 92.85%, branches 75.67%, functions 95.34%, lines 92.66% — all above the enforced thresholds (80/50/50/80). `WeatherCard` covered via App flows. Student asked whether `openMeteo.ts` tests could be skipped — answered: yes, thresholds pass without them; the api layer is mocked at the module boundary per the agreed strategy (trade-off noted: URL/param bugs there would go uncaught).
+- **Decision & justification:** Testing strategy A (logged above) executed by student; skipping api-layer tests is acceptable because the coverage bar is met — student's call within the agreed strategy.
+- **Concepts explained:** `vi.mock` at the module boundary keeps tests network-free; `findBy*` for async UI after fetch; `vi.stubGlobal('fetch')` is the alternative when testing the api layer itself.
+- **TODO:** Remaining task-level items: `pnpm build` green, deploy (GitHub Pages/Vercel/Netlify), open PR into `functional-components` with the live link in the description.
