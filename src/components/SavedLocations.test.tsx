@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react';
 import type { SavedLocation } from '../types/weather.ts';
 import SavedLocations from './SavedLocations.tsx';
 
-describe('SearchBar', () => {
+describe('SavedLocations', () => {
   const mockLocation: SavedLocation[] = [
     {
       id: '1',
