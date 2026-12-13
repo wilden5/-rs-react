@@ -91,3 +91,9 @@
 - **Decision & justification:** Chose A — student's own words: these will surely cover the required 80%.
 - **Concepts explained:** Assert behavior via role-based queries (`getByRole`/`findByRole`), not implementation details; mock at the module boundary (the api layer), not `fetch` globally; `userEvent` over `fireEvent` for realistic interactions.
 - **TODO:** Write tests: `locationsReducer.test.ts`, `useLocalStorage.test.ts` (via `renderHook`), `SearchBar`/`SavedLocations` component tests, `ErrorBoundary` fallback test (silence `console.error`), `App.test.tsx` flows with mocked api; then `pnpm coverage` must pass thresholds.
+
+## 2026-12-11 — Feature 8, steps 1–2: reducer + `useLocalStorage` unit tests green
+
+- **Did:** `src/state/locationsReducer.test.ts` — 6 tests covering all five actions plus the duplicate-`add` guard; `src/hooks/useLocalStorage.test.ts` — 4 tests via `renderHook`: initial value, persistence to localStorage, updater-function form, corrupt-JSON fallback (with `localStorage.clear()` between tests). 11/11 tests passing. Note: a stub `src/components/SearchBar.test.tsx` with an empty `describe` currently fails the run ("No test found in suite") — to be filled in step 3.
+- **Concepts explained:** Pure functions are tested by direct call + `toEqual`, no rendering; hooks are tested with `renderHook` + `act`; jsdom provides a real localStorage in tests.
+- **TODO:** Step 3 — component tests (`SearchBar`, `SavedLocations`, `ErrorBoundary`).
