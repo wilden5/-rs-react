@@ -104,3 +104,10 @@
 - **Decision & justification:** Testing strategy A (logged above) executed by student; skipping api-layer tests is acceptable because the coverage bar is met — student's call within the agreed strategy.
 - **Concepts explained:** `vi.mock` at the module boundary keeps tests network-free; `findBy*` for async UI after fetch; `vi.stubGlobal('fetch')` is the alternative when testing the api layer itself.
 - **TODO:** Remaining task-level items: `pnpm build` green, deploy (GitHub Pages/Vercel/Netlify), open PR into `functional-components` with the live link in the description.
+
+## 2026-12-11 — Task 1 wrapped: PR submitted, app deployed
+
+- **Did:** All 8 features implemented and verified: 28/28 tests pass, coverage statements 92.85% / branches 75.67% / functions 95.34% / lines 92.66% (thresholds 80/50/50/80), `pnpm lint` 0 errors, `pnpm format` clean, `pnpm build` green. Deployed to GitHub Pages via `gh-pages` (`base: '/-rs-react/'`); PR `functional-components_wilden5` → `functional-components` created with the live link in the description; submission link sent.
+- **Decision log reconciliation (all §4 decision points closed):** `useReducer` for the saved-locations collection (logged 2026-12-09); AbortController effect cleanup (logged); whole-app Error Boundary (logged); behavioral testing strategy with mocked network (logged); custom hooks extracted where logic earned it — `useWeather`, `useLocationsRefetch`, `useLocalStorage` (justified). Known accepted deviations, logged honestly: `max-lines-per-function` warnings left by student's choice.
+- **Concepts explained:** Final wrap-up — controlled components, effects with abort cleanup, pure reducer, custom hooks, localStorage persistence, error boundary, behavior-first testing.
+- **TODO:** None for Task 1. Next: Task 2.
