@@ -13,3 +13,11 @@
 - **Did:** `react-router-dom` installed; `main.tsx` wraps `<App/>` in `<BrowserRouter>`; `App.tsx` declares `<Routes>` with a pathless layout route (`Layout` with header nav + `<Outlet/>`) containing `index` → `CharacterListPage`, `about` → `AboutPage`, `*` → `NotFoundPage`. Fixed during review: removed a stray `/character-list` nav link (no such route → would 404); `App.test.tsx` now wraps `<App/>` in `<MemoryRouter>` since `App` requires router context. Verified: `pnpm test` 1 passed, `pnpm lint` 0/0, `pnpm format` clean. Commit `5d95287`.
 - **Concepts explained:** Pathless layout route groups children into `Outlet`; `index` = `/`; `path="*"` = catch-all 404; `MemoryRouter` for tests (router in memory instead of browser URL).
 - **TODO:** Before the list feature: decide the URL schema (decision point). Then Feature 3 — list + URL-synced pagination.
+
+## 2026-12-16 — URL schema: hybrid (query for page/search, path for detail)
+
+- **Did:** URL-schema decision point resolved before implementing the list/detail features.
+- **Options considered:** A — everything in query params (`/?page=2&search=rick&character=123`); B — everything in path (`/page/2`, `/character/123`); C — hybrid: pagination+search in query (`/?page=2&search=rick`), selected character as nested route `/character/:id` rendered in the list's `Outlet`. Criteria: shareable links, back/forward, URL always matching visible state, what fits each entity (filters vs resource), fit with master-detail `Outlet`, testability. Reading: `docs/router.md` → Basic Routing ("URL values"), Hooks (`useSearchParams`, `useParams`).
+- **Decision & justification:** Chose **C** — student's own words: the most natural option; Feature 4 (master-detail) fits into it perfectly, and filters are not lost when opening a card.
+- **Concepts explained:** Query params suit list filters (they change the collection, not the resource); a path param suits the selected resource; nested route lets the detail render beside the list via `Outlet` while the list keeps its `?page`/`?search`.
+- **TODO:** Feature 3 — character list with URL-synced pagination (`?page=N`, always present in URL even when 1, per TASK.md FAQ).
