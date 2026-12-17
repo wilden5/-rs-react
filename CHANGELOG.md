@@ -27,3 +27,9 @@
 - **Did:** `src/api/rickAndMorty.ts` — `fetchCharacters(page, search, signal)`, empty/404 result → empty list (not an error), other failures throw. `CharacterListPage` reads `page`/`search` from `useSearchParams` (page lives ONLY in the URL), fetch effect on `[page, search]` with AbortController cleanup (same pattern as Task 1), default `?page=1` written with `replace: true`, Prev/Next buttons change only the URL via `setSearchParams` (preserving other params), cards are `<Link>` to `/character/:id` carrying the current query. Verified: `pnpm test` 1 passed, `pnpm lint` 0 errors (+1 `max-lines-per-function` warning on the page), `pnpm format` clean. Commits `07eff1b`, `5eb78fb`.
 - **Concepts explained:** URL as source of truth — the component holds no `page` state; `setSearchParams` is what drives the effect; `replace: true` avoids history spam for the default param.
 - **TODO:** Feature 5 — search control reflected in URL (`?search=...`), changing search resets page to 1. Then Feature 4 — master-detail via nested `/character/:id` route in the list's `Outlet`.
+
+## 2026-12-16 — Feature 5: search reflected in the URL
+
+- **Did:** `CharacterListPage` got a controlled search form; submit writes `setSearchParams({ search, page: '1' })` — changing search always resets the page to 1 (TASK.md requirement); clear button resets to `page=1` only. The existing fetch effect (deps `[page, search]`) refetches automatically. Verified: `pnpm test` 1 passed, `pnpm lint` 0 errors (+1 known warning), `pnpm format` clean. Commit `277989c`.
+- **Concepts explained:** Form submit → URL update → effect refetch: the component never stores the query in state, only the input's draft does.
+- **TODO:** Feature 4 — master-detail: nested route `character/:id` under `/`, detail panel rendered in the list's `<Outlet/>`, loading state, close control preserving `?page`/`?search`.
