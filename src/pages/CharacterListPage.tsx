@@ -1,5 +1,5 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { useEffect, useState } from 'react';
+import { type FormEvent, useEffect, useState } from 'react';
 import { type Character, fetchCharacters } from '../api/rickAndMorty.ts';
 
 export default function CharacterListPage() {
@@ -10,6 +10,7 @@ export default function CharacterListPage() {
   const [totalPages, setTotalPages] = useState(0);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  const [searchInput, setSearchInput] = useState(search);
 
   useEffect(() => {
     if (!searchParams.get('page')) {
@@ -51,9 +52,28 @@ export default function CharacterListPage() {
     });
   }
 
+  function handleFormSubmit(event: FormEvent) {
+    event.preventDefault();
+    const trimmed = searchInput.trim();
+    if (trimmed) {
+      setSearchParams({ search: trimmed, page: '1' });
+    } else {
+      setSearchParams({ page: '1' });
+    }
+  }
+
   return (
     <div>
       <h1>Character catalog</h1>
+      <form onSubmit={handleFormSubmit}>
+        <input
+          type="search"
+          value={searchInput}
+          onChange={(event) => setSearchInput(event.target.value)}
+        />
+        <button type="submit">Search</button>
+      </form>
+
       {isLoading && <p>Loading...</p>}
       {error && <p role="alert">{error}</p>}
       {!isLoading && !error && items.length === 0 && <p>No characters found.</p>}
