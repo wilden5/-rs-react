@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from 'react-router-dom';
-import { type FormEvent, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { type Character, fetchCharacters } from '../api/rickAndMorty.ts';
+import * as React from 'react';
 
 export default function CharacterListPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -52,7 +53,7 @@ export default function CharacterListPage() {
     });
   }
 
-  function handleFormSubmit(event: FormEvent) {
+  function handleFormSubmit(event: React.SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     const trimmed = searchInput.trim();
     if (trimmed) {
