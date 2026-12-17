@@ -21,3 +21,9 @@
 - **Decision & justification:** Chose **C** — student's own words: the most natural option; Feature 4 (master-detail) fits into it perfectly, and filters are not lost when opening a card.
 - **Concepts explained:** Query params suit list filters (they change the collection, not the resource); a path param suits the selected resource; nested route lets the detail render beside the list via `Outlet` while the list keeps its `?page`/`?search`.
 - **TODO:** Feature 3 — character list with URL-synced pagination (`?page=N`, always present in URL even when 1, per TASK.md FAQ).
+
+## 2026-12-16 — Feature 3: character list with URL-synced pagination
+
+- **Did:** `src/api/rickAndMorty.ts` — `fetchCharacters(page, search, signal)`, empty/404 result → empty list (not an error), other failures throw. `CharacterListPage` reads `page`/`search` from `useSearchParams` (page lives ONLY in the URL), fetch effect on `[page, search]` with AbortController cleanup (same pattern as Task 1), default `?page=1` written with `replace: true`, Prev/Next buttons change only the URL via `setSearchParams` (preserving other params), cards are `<Link>` to `/character/:id` carrying the current query. Verified: `pnpm test` 1 passed, `pnpm lint` 0 errors (+1 `max-lines-per-function` warning on the page), `pnpm format` clean. Commits `07eff1b`, `5eb78fb`.
+- **Concepts explained:** URL as source of truth — the component holds no `page` state; `setSearchParams` is what drives the effect; `replace: true` avoids history spam for the default param.
+- **TODO:** Feature 5 — search control reflected in URL (`?search=...`), changing search resets page to 1. Then Feature 4 — master-detail via nested `/character/:id` route in the list's `Outlet`.
