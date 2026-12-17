@@ -33,3 +33,9 @@
 - **Did:** `CharacterListPage` got a controlled search form; submit writes `setSearchParams({ search, page: '1' })` — changing search always resets the page to 1 (TASK.md requirement); clear button resets to `page=1` only. The existing fetch effect (deps `[page, search]`) refetches automatically. Verified: `pnpm test` 1 passed, `pnpm lint` 0 errors (+1 known warning), `pnpm format` clean. Commit `277989c`.
 - **Concepts explained:** Form submit → URL update → effect refetch: the component never stores the query in state, only the input's draft does.
 - **TODO:** Feature 4 — master-detail: nested route `character/:id` under `/`, detail panel rendered in the list's `<Outlet/>`, loading state, close control preserving `?page`/`?search`.
+
+## 2026-12-16 — Feature 4: master-detail via nested route + Outlet
+
+- **Did:** `CharacterDetails` type + `fetchCharacter(id, signal)` in the api layer; route tree changed to `path="/"` → `CharacterListPage` with child `character/:id` → `CharacterDetailPage` (URL `/character/5?page=2` keeps list mounted, detail renders in the list's `<Outlet/>`); detail page fetches by `useParams` id with AbortController cleanup, loading/error states, Close button via `navigate({ pathname: '/', search: location.search })` preserving filters; list layout uses flex so detail sits beside the list. Verified: `pnpm test` 1 passed, `pnpm lint` 0 errors (+2 warnings), `pnpm format` clean. Commit `da0e69c`.
+- **Concepts explained:** A parent route with children renders both parent and matched child; `<Outlet/>` marks where the child goes; `useParams` reads path params, `useSearchParams` query params; closing = navigating to `/` with the same query string.
+- **TODO:** Features 6+7 — fill in About (author info + RS School React course link) and 404 (message + link back). Then Feature 8 unit tests, Feature 9 Playwright E2E.
