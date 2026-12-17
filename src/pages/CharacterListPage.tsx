@@ -1,4 +1,4 @@
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, Outlet, useSearchParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { type Character, fetchCharacters } from '../api/rickAndMorty.ts';
 import * as React from 'react';
@@ -114,6 +114,9 @@ export default function CharacterListPage() {
         >
           Next
         </button>
+        <aside>
+          <Outlet />
+        </aside>
       </div>
     </div>
   );
