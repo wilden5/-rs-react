@@ -64,60 +64,62 @@ export default function CharacterListPage() {
   }
 
   return (
-    <div>
-      <h1>Character catalog</h1>
-      <form onSubmit={handleFormSubmit}>
-        <input
-          type="search"
-          value={searchInput}
-          onChange={(event) => setSearchInput(event.target.value)}
-        />
-        <button type="submit">Search</button>
-      </form>
+    <div className="catalog-layout">
+      <section>
+        <h1>Character catalog</h1>
+        <form onSubmit={handleFormSubmit}>
+          <input
+            type="search"
+            value={searchInput}
+            onChange={(event) => setSearchInput(event.target.value)}
+          />
+          <button type="submit">Search</button>
+        </form>
 
-      {isLoading && <p>Loading...</p>}
-      {error && <p role="alert">{error}</p>}
-      {!isLoading && !error && items.length === 0 && <p>No characters found.</p>}
+        {isLoading && <p>Loading...</p>}
+        {error && <p role="alert">{error}</p>}
+        {!isLoading && !error && items.length === 0 && <p>No characters found.</p>}
 
-      {!isLoading && !error && items.length > 0 && (
-        <ul>
-          {items.map((character) => (
-            <li key={character.id}>
-              <Link
-                to={{
-                  pathname: `/character/${character.id}`,
-                  search: searchParams.toString(),
-                }}
-              >
-                <img src={character.image} alt={character.name} width={50} height={50} />
-                <span>{character.name}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
-      <div>
-        <button
-          type="button"
-          disabled={page <= 1 || isLoading}
-          onClick={() => handlePageChange(page - 1)}
-        >
-          Prev
-        </button>
-        <span>
-          Page {page} of {totalPages || 1}
-        </span>
-        <button
-          type="button"
-          disabled={page >= totalPages || isLoading}
-          onClick={() => handlePageChange(page + 1)}
-        >
-          Next
-        </button>
-        <aside>
-          <Outlet />
-        </aside>
-      </div>
+        {!isLoading && !error && items.length > 0 && (
+          <ul>
+            {items.map((character) => (
+              <li key={character.id}>
+                <Link
+                  to={{
+                    pathname: `/character/${character.id}`,
+                    search: searchParams.toString(),
+                  }}
+                >
+                  <img src={character.image} alt={character.name} width={50} height={50} />
+                  <span>{character.name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        )}
+        <div>
+          <button
+            type="button"
+            disabled={page <= 1 || isLoading}
+            onClick={() => handlePageChange(page - 1)}
+          >
+            Prev
+          </button>
+          <span>
+            Page {page} of {totalPages || 1}
+          </span>
+          <button
+            type="button"
+            disabled={page >= totalPages || isLoading}
+            onClick={() => handlePageChange(page + 1)}
+          >
+            Next
+          </button>
+        </div>
+      </section>
+      <aside>
+        <Outlet />
+      </aside>
     </div>
   );
 }

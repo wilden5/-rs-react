@@ -109,13 +109,19 @@ ul li img {
   border-radius: 6px;
 }
 
-main > div > div[style*='flex'] {
+.catalog-layout {
+  display: flex;
+  gap: 1.5rem;
   align-items: flex-start;
 }
 
+.catalog-layout section {
+  flex: 1;
+}
+
 aside {
-  min-width: 260px;
-  max-width: 320px;
+  width: 300px;
+  flex-shrink: 0;
   padding: 1rem;
   background: #fff;
   border: 1px solid #e2e6f5;
