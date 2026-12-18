@@ -62,3 +62,9 @@
 - **Did:** `src/api/rickAndMorty.test.ts` — 4 tests with `vi.stubGlobal('fetch')`. 12/12 tests pass, but global coverage dropped to statements/lines 78.31% (< 80 threshold, enforced in vite.config + CI) because adding real api-module tests changed the denominator. Gaps: error branches in `rickAndMorty.ts` (60%), list error branch in `CharacterListPage`, detail error branch in `CharacterDetailPage`.
 - **Concepts explained:** Coverage thresholds are hard gates (`pnpm coverage` exits non-zero); branch coverage of error paths matters, not just happy path.
 - **TODO:** Add error-path tests to push statements/lines ≥80: api 500-throw + empty-results + fetchCharacter failure; App-level: list fetch rejects → `role="alert"`; detail fetch rejects → alert in detail panel.
+
+## 2026-12-16 — Feature 8 complete: 13 unit tests, coverage thresholds met
+
+- **Did:** Added api error-path tests (HTTP 500 throw, fetchCharacter failure) + one App-level error test (list fetch rejects → `role="alert"`). Result: 13/13 tests pass; coverage statements 81.92% / branches 62.5% / functions 92.3% / lines 81.92% — all above enforced thresholds (80/50/50/80), `pnpm coverage` exits 0. Commit `9be794e`.
+- **Concepts explained:** Coverage gate is enforced in CI; error branches are the cheapest way to lift line coverage because a whole `catch`/`throw` block counts at once.
+- **TODO:** Feature 9 — Playwright E2E in `e2e/` against the built app: paginate, open/close detail, search, 404. Then deploy + PR into `routing`.
