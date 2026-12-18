@@ -146,4 +146,13 @@ describe('App', () => {
     });
     expect(screen.getByTestId('url')).toHaveTextContent('/?page=1');
   });
+
+  it('should display an alert when fetching characters fails', async () => {
+    mockFetchCharacters.mockRejectedValue(new Error('Network error'));
+
+    renderApp('/');
+
+    const alert = await screen.findByRole('alert');
+    expect(alert).toHaveTextContent('Network error');
+  });
 });
