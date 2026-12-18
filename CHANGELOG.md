@@ -50,3 +50,9 @@
 
 - **Did:** `CharacterListPage` wrapped in `<div className="catalog-layout">` (flex row), `<aside><Outlet/></aside>` moved out of the pagination block beside the list; `src/styles.css` created and imported in `main.tsx` (nav, card grid, aside panel, pagination, alert). Modal alternative was considered and rejected: Feature 4 requires the detail rendered via `Outlet` beside the list, so the fix was layout-only. Verified: `pnpm test` 1 passed, `pnpm lint` 0 errors. Commit `cb0af1a`.
 - **TODO:** Feature 8 — unit tests for routing/pagination/detail with mocked network.
+
+## 2026-12-16 — Feature 8, steps 1–3: App routing tests green, coverage already above thresholds
+
+- **Did:** `src/App.test.tsx` rewritten: App rendered in `MemoryRouter` with `initialEntries`, api module mocked via `vi.mock('./api/rickAndMorty.ts')`, `UrlProbe` (useLocation) exposes current URL for assertions. 8 tests: list render + default `?page=1`, Next pagination changes URL + refetches with page 2, start at `/?page=2`, search writes `?search=rick&page=1` and resets page, About route, 404 route, card click opens detail in Outlet (`/character/1?page=1`), Close returns to list preserving query. Result: 8/8 pass; coverage already passes thresholds (statements 84.12%, branches 62.5%, functions 87.5%, lines 84.12% vs required 80/50/50/80). Commits `e9b7be0`, `a255d35`.
+- **Concepts explained:** `MemoryRouter` + `initialEntries` for routing tests; `vi.mock` hoists; `vi.mocked` for typed mocks; `findBy*` for async UI after fetch; URL asserted via a probe component, not window.location.
+- **TODO:** Step 4 — api-layer tests with `vi.stubGlobal('fetch')` (robustness; coverage already green). Then Feature 9 — Playwright E2E.
