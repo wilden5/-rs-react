@@ -56,3 +56,9 @@
 - **Did:** `src/App.test.tsx` rewritten: App rendered in `MemoryRouter` with `initialEntries`, api module mocked via `vi.mock('./api/rickAndMorty.ts')`, `UrlProbe` (useLocation) exposes current URL for assertions. 8 tests: list render + default `?page=1`, Next pagination changes URL + refetches with page 2, start at `/?page=2`, search writes `?search=rick&page=1` and resets page, About route, 404 route, card click opens detail in Outlet (`/character/1?page=1`), Close returns to list preserving query. Result: 8/8 pass; coverage already passes thresholds (statements 84.12%, branches 62.5%, functions 87.5%, lines 84.12% vs required 80/50/50/80). Commits `e9b7be0`, `a255d35`.
 - **Concepts explained:** `MemoryRouter` + `initialEntries` for routing tests; `vi.mock` hoists; `vi.mocked` for typed mocks; `findBy*` for async UI after fetch; URL asserted via a probe component, not window.location.
 - **TODO:** Step 4 — api-layer tests with `vi.stubGlobal('fetch')` (robustness; coverage already green). Then Feature 9 — Playwright E2E.
+
+## 2026-12-16 — Feature 8, step 4: api tests added; coverage at 78.31% — just below the 80% bar
+
+- **Did:** `src/api/rickAndMorty.test.ts` — 4 tests with `vi.stubGlobal('fetch')`. 12/12 tests pass, but global coverage dropped to statements/lines 78.31% (< 80 threshold, enforced in vite.config + CI) because adding real api-module tests changed the denominator. Gaps: error branches in `rickAndMorty.ts` (60%), list error branch in `CharacterListPage`, detail error branch in `CharacterDetailPage`.
+- **Concepts explained:** Coverage thresholds are hard gates (`pnpm coverage` exits non-zero); branch coverage of error paths matters, not just happy path.
+- **TODO:** Add error-path tests to push statements/lines ≥80: api 500-throw + empty-results + fetchCharacter failure; App-level: list fetch rejects → `role="alert"`; detail fetch rejects → alert in detail panel.
