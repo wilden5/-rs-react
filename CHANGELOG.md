@@ -45,3 +45,8 @@
 - **Did:** `AboutPage` filled with app description, author GitHub link and RS School React course link (external links via `<a target="_blank" rel="noreferrer">`, internal via `<Link>`); `NotFoundPage` (catch-all `path="*"`) shows 404 message + `<Link to="/">` back. Verified: unknown URLs render 404 on localhost; `/character/1avsd` correctly keeps the list and shows the fetch error inside the detail panel (route pattern matches any id — error-in-panel is the intended behavior, 404 is only for unknown routes). `pnpm test` 1 passed, `pnpm lint` 0 errors. Commit `9604279`.
 - **Concepts explained:** External links use plain `<a>`; internal navigation must stay on router `Link` (penalty for bypassing the router); SPA fallback on dev/preview is automatic, GitHub Pages will need a 404.html trick at deploy time.
 - **TODO:** Styling pass (student's own CSS commit), then Feature 8 unit tests (routing, pagination, detail; mocked network), Feature 9 Playwright E2E, deploy + PR into `routing`.
+
+## 2026-12-16 — Catalog layout: detail aside beside the list (styling fix)
+
+- **Did:** `CharacterListPage` wrapped in `<div className="catalog-layout">` (flex row), `<aside><Outlet/></aside>` moved out of the pagination block beside the list; `src/styles.css` created and imported in `main.tsx` (nav, card grid, aside panel, pagination, alert). Modal alternative was considered and rejected: Feature 4 requires the detail rendered via `Outlet` beside the list, so the fix was layout-only. Verified: `pnpm test` 1 passed, `pnpm lint` 0 errors. Commit `cb0af1a`.
+- **TODO:** Feature 8 — unit tests for routing/pagination/detail with mocked network.
