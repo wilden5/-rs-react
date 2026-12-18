@@ -115,4 +115,35 @@ describe('App', () => {
     expect(screen.getByText(/404/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /home page/i })).toHaveAttribute('href', '/');
   });
+
+  it('should open card by click', async () => {
+    const user = userEvent.setup();
+    renderApp('/');
+
+    const rickLink = await screen.findByRole('link', { name: /rick sanchez/i });
+
+    await user.click(rickLink);
+
+    expect(await screen.findByRole('heading', { name: 'Rick Sanchez' })).toBeInTheDocument();
+    expect(screen.getByText('Morty Smith')).toBeInTheDocument();
+    expect(screen.getByTestId('url')).toHaveTextContent('/character/1?page=1');
+  });
+
+  it('should close character details on Close button click while preserving query', async () => {
+    const user = userEvent.setup();
+    renderApp('/');
+
+    const rickLink = await screen.findByRole('link', { name: /rick sanchez/i });
+
+    await user.click(rickLink);
+
+    expect(await screen.findByRole('heading', { name: 'Rick Sanchez' })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /close/i }));
+
+    await waitFor(() => {
+      expect(screen.queryByRole('heading', { name: 'Rick Sanchez' })).not.toBeInTheDocument();
+    });
+    expect(screen.getByTestId('url')).toHaveTextContent('/?page=1');
+  });
 });
