@@ -68,3 +68,11 @@
 - **Did:** Added api error-path tests (HTTP 500 throw, fetchCharacter failure) + one App-level error test (list fetch rejects → `role="alert"`). Result: 13/13 tests pass; coverage statements 81.92% / branches 62.5% / functions 92.3% / lines 81.92% — all above enforced thresholds (80/50/50/80), `pnpm coverage` exits 0. Commit `9be794e`.
 - **Concepts explained:** Coverage gate is enforced in CI; error branches are the cheapest way to lift line coverage because a whole `catch`/`throw` block counts at once.
 - **TODO:** Feature 9 — Playwright E2E in `e2e/` against the built app: paginate, open/close detail, search, 404. Then deploy + PR into `routing`.
+
+## 2026-12-16 — E2E strategy: `page.route` network mocks, single inline spec file
+
+- **Did:** E2E scope/structure decision point resolved before writing specs. Journeys fixed by TASK.md: paginate, open/close detail, search, 404 — against the built app (`webServer` in playwright.config runs `pnpm build && pnpm preview --port 4173`).
+- **Options considered:** Network — real Rick & Morty API vs `page.route('**/api/character**')` mocks; structure — single `e2e/catalog.spec.ts` with inline role-based selectors vs page-object helpers. Criteria: determinism/speed in CI, independence from rate limits, readability for 4 scenarios, focus on user-visible behavior.
+- **Decision & justification:** Chose **page.route mocks** — student's own words: tests become fast, deterministic in CI, and protected from public-API rate limits. Chose **one spec file with inline selectors** — student's words: for 4 scenarios a single spec file is much simpler and more readable than extracting a Page Object.
+- **Concepts explained:** `page.route` intercepts network at the browser level; list vs detail mock distinguished by URL (`/character/{id}` suffix); E2E asserts visible behavior + URL (`toHaveURL`), not internals.
+- **TODO:** Write `e2e/catalog.spec.ts` (4 scenarios), delete `e2e/example.spec.ts`, run `pnpm e2e` green.
