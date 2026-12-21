@@ -19,11 +19,13 @@
     "verify:harness": "node scripts/verify-harness.mjs",
     "instructions:sync": "node scripts/sync-instructions.mjs",
     "prepare": "husky",
-    "preinstall": "npx only-allow pnpm"
+    "preinstall": "npx only-allow pnpm",
+    "check": "pnpm format:fix && pnpm test && pnpm lint"
   },
   "dependencies": {
     "react": "^19.3.0",
-    "react-dom": "^19.3.0"
+    "react-dom": "^19.3.0",
+    "react-router-dom": "^7.18.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.63.0",

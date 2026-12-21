@@ -1,0 +1,151 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #1a1a2e;
+  background: #f4f6fb;
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  background: #1a1a2e;
+  padding: 0.75rem 1rem;
+}
+
+header nav {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  gap: 1rem;
+}
+
+header nav a {
+  color: #cfd4ea;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+header nav a:hover {
+  color: #fff;
+}
+
+header nav a[aria-current='page'] {
+  color: #fff;
+  border-bottom: 2px solid #7c83ff;
+}
+
+main {
+  max-width: 900px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+h1 {
+  font-size: 1.5rem;
+}
+
+form {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+input[type='search'],
+input[type='text'] {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid #c5cbe3;
+  border-radius: 6px;
+}
+
+button {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #c5cbe3;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #e8ecf9;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+a {
+  color: #3d46c4;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+
+ul li a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.6rem;
+  background: #fff;
+  border: 1px solid #e2e6f5;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+}
+
+ul li a:hover {
+  border-color: #7c83ff;
+}
+
+ul li img {
+  border-radius: 6px;
+}
+
+.catalog-layout {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+}
+
+.catalog-layout section {
+  flex: 1;
+}
+
+aside {
+  width: 300px;
+  flex-shrink: 0;
+  padding: 1rem;
+  background: #fff;
+  border: 1px solid #e2e6f5;
+  border-radius: 8px;
+  position: sticky;
+  top: 1rem;
+}
+
+aside img {
+  border-radius: 8px;
+}
+
+main > div > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+[role='alert'] {
+  color: #b00020;
+  font-weight: 600;
+}
+
+a[target='_blank'] {
+  margin-right: 1rem;
+}
