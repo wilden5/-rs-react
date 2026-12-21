@@ -76,3 +76,9 @@
 - **Decision & justification:** Chose **page.route mocks** — student's own words: tests become fast, deterministic in CI, and protected from public-API rate limits. Chose **one spec file with inline selectors** — student's words: for 4 scenarios a single spec file is much simpler and more readable than extracting a Page Object.
 - **Concepts explained:** `page.route` intercepts network at the browser level; list vs detail mock distinguished by URL (`/character/{id}` suffix); E2E asserts visible behavior + URL (`toHaveURL`), not internals.
 - **TODO:** Write `e2e/catalog.spec.ts` (4 scenarios), delete `e2e/example.spec.ts`, run `pnpm e2e` green.
+
+## 2026-12-16 — Feature 9 complete: 4 Playwright E2E tests green
+
+- **Did:** `e2e/catalog.spec.ts` (example spec removed) — 4 user journeys with `page.route` API mocks in `beforeEach`: pagination syncs `?page=2` to URL, detail opens at `/character/1?page=1` and Close returns to `/?page=1`, search writes `?search=rick&page=1`, unknown route shows 404 with link back. `pnpm e2e` (build + preview on :4173 + headless Chromium): **4/4 passed in 2.7s**. Full suite green: 13/13 unit tests, coverage 81.92/62.5/92.3/81.92 (thresholds met), lint 0 errors, format clean. Commit `530ef2f`.
+- **Concepts explained:** E2E runs against the production build via `webServer`; role-based locators + `toHaveURL` assert user-visible behavior and URL; `page.route().fulfill()` makes tests deterministic and offline-safe.
+- **TODO:** Deploy (SPA fallback on nested routes!) + PR into `routing` with live link. Then Task 2 done.
