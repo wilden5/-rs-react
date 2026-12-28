@@ -7,3 +7,11 @@
 - **Decision & justification:** Chose **Redux Toolkit** — student's own words: familiar from Angular (NgRx-like), more flexible and "more native" to him, and boilerplate doesn't scare him.
 - **Concepts explained:** RTK = conventions over configuration: `configureStore` + `createSlice`; Immer lets reducers look mutable but produces immutable updates.
 - **TODO:** Phase 1 — install `@reduxjs/toolkit` + `react-redux`, create store + first slice, wrap app in `<Provider>`. Next decision: store shape / slices.
+
+## 2026-12-28 — Store shape: full product in cart + memoized selectors + products slice
+
+- **Did:** Store-shape decision resolved before writing the store.
+- **Options considered:** Cart item as `{ productId, quantity }` vs full product copy in the cart; count/total stored in state vs derived by selectors; products (server data) in the store vs kept in a component after fetch. Criteria: single source of truth (no desync between cached totals and items), behavior after reload from localStorage, coverage of the "products + cart in the store" requirement.
+- **Decision & justification:** Chose **B** — cart item stores the full product object plus `quantity`; count/total computed by **memoized selectors** (`createSelector`) from items; products live in a separate `productsSlice`. Student's own words: single source of truth without total desync, cart restored from localStorage shows names/prices immediately without waiting for the catalog fetch, and it fully covers the "products + cart in the store" requirement.
+- **Concepts explained:** `createSelector` (RTK re-exports reselect) memoizes derived values; server data (products) can still live in the store as a slice with status (idle/loading/success/error).
+- **TODO:** Phase 1 implementation: install libs, `types/product.ts`, `cartSlice` (addItem/removeItem/setQuantity with full product payload), `productsSlice` (items + status), `store.ts`, `<Provider>` in main.tsx.
