@@ -60,4 +60,10 @@
 
 - **Did:** `store.ts` — `loadCartState()` (try/catch + `Array.isArray` shape check) feeds `preloadedState` (conditionally spread — passing `{ cart: undefined }` made `configureStore` demand `Reducer<CartState, UnknownAction, CartState | undefined>` and broke tsc; fixed and verified `tsc --noEmit` clean); `store.subscribe` writes `state.cart` to `localStorage` under `mini-shop:cart` on every dispatch; `createAppStore()` factory exported for per-test stores. Verified: tsc clean, `pnpm test` 1 passed, lint 0/0, format clean. Commit `e5708c9`.
 - **Concepts explained:** `preloadedState` = rehydration at store creation; `subscribe` = write-through persistence; conditional spread keeps reducer types intact.
-- **TODO:** Feature 8 — unit tests: cartSlice reducers/selectors (fresh store per test via `createAppStore`), ThemeContext, components with providers wrapper, App flows with mocked api. Coverage thresholds. Then Feature 9 E2E (add to cart, quantity, persistence across reload, theme toggle), deploy + PR into `state-management`."}
+- **TODO:** Feature 8 — unit tests: cartSlice reducers/selectors (fresh store per test via `createAppStore`), ThemeContext, components with providers wrapper, App flows with mocked api. Coverage thresholds. Then Feature 9 E2E (add to cart, quantity, persistence across reload, theme toggle), deploy + PR into `state-management`.
+
+## 2026-12-28 — Testing strategy: behavioral tests, fresh store per test, network mocked
+
+- **Did:** Testing-strategy decision confirmed by student before writing tests.
+- **Decision & justification:** Behavioral tests (student confirmed "да, будем мокать") — store tested in isolation via `createAppStore()` per test, components via RTL wrapped in all providers (`renderWithProviders`), api module mocked with `vi.mock` so no real network; assert user-visible behavior + store state.
+- **TODO:** Implement Feature 8 per plan: test-utils helper, cartSlice tests, store persistence test, ThemeContext test, component tests, App flow test; then `pnpm coverage` ≥ thresholds."}
