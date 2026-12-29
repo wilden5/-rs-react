@@ -66,4 +66,10 @@
 
 - **Did:** Testing-strategy decision confirmed by student before writing tests.
 - **Decision & justification:** Behavioral tests (student confirmed "да, будем мокать") — store tested in isolation via `createAppStore()` per test, components via RTL wrapped in all providers (`renderWithProviders`), api module mocked with `vi.mock` so no real network; assert user-visible behavior + store state.
-- **TODO:** Implement Feature 8 per plan: test-utils helper, cartSlice tests, store persistence test, ThemeContext test, component tests, App flow test; then `pnpm coverage` ≥ thresholds."}
+- **TODO:** Implement Feature 8 per plan: test-utils helper, cartSlice tests, store persistence test, ThemeContext test, component tests, App flow test; then `pnpm coverage` ≥ thresholds.
+
+## 2026-12-28 — Feature 8 done: 15 unit tests, coverage above thresholds
+
+- **Did:** `test-utils.tsx` (`renderWithProviders` — fresh `createAppStore()` per test + Provider + ThemeProvider); `cartSlice.test.ts` (5: add new/existing, setQuantity incl. ≤0-removes, remove, selectors count/total); `store.test.ts` (2: rehydration from localStorage, subscribe-writes-on-dispatch); `ThemeContext.test.tsx` (3: default light + dataset, toggle to dark, throws outside provider); `ProductCard`/`CartPanel`/`ThemeToggle` tests (dispatch effects on store, qty +/-, remove, theme toggle); `App.test.tsx` (2 flows with `vi.mock` of fakeStore api). Result: 15/15 pass; coverage statements 92.38 / branches 67.74 / functions 92.85 / lines 93.25 — thresholds (80/50/50/80) met, `pnpm coverage` exits 0.
+- **Concepts explained:** Arrange-Act-Assert with a pre-seeded store (dispatch before render) instead of preloadedState plumbing in tests; `screen` must be imported from RTL; error-message assertions need exact strings.
+- **TODO:** Feature 9 — Playwright E2E: add to cart, change quantity, cart persists across reload, theme toggle. Then verify PR/deploy."}
