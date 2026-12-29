@@ -6,6 +6,7 @@ import { fetchProducts } from './api/fakeStore.ts';
 import ProductList from './components/ProductList.tsx';
 import CartPanel from './components/CartPanel.tsx';
 import CartSummary from './components/CartSummary.tsx';
+import ThemeToggle from './context/ThemeToggle.tsx';
 
 export function App() {
   const dispatch = useDispatch<AppDispatch>();
@@ -25,6 +26,7 @@ export function App() {
   return (
     <>
       <header style={{ position: 'sticky', top: 0 }}>
+        <ThemeToggle />
         <CartSummary />
       </header>
       <main>

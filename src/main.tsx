@@ -18,6 +18,7 @@ import { App } from './App.tsx';
 import { Provider } from 'react-redux';
 import { store } from './store/store.ts';
 import './styles.css';
+import { ThemeProvider } from './context/ThemeContext.tsx';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -26,8 +27,10 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <Provider store={store}>
-    <StrictMode>
-      <App />
-    </StrictMode>
+    <ThemeProvider>
+      <StrictMode>
+        <App />
+      </StrictMode>
+    </ThemeProvider>
   </Provider>,
 );
