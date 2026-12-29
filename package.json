@@ -20,7 +20,8 @@
     "instructions:sync": "node scripts/sync-instructions.mjs",
     "prepare": "husky",
     "preinstall": "npx only-allow pnpm",
-    "check": "pnpm format:fix && pnpm test && pnpm lint"
+    "check": "pnpm format:fix && pnpm test && pnpm lint",
+    "deploy": "pnpm build && gh-pages -d dist"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.17.0",
@@ -37,6 +38,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.1",
     "@vitest/coverage-v8": "^5.0.0",
+    "gh-pages": "^6.3.0",
     "husky": "^9.1.7",
     "jsdom": "^30.0.1",
     "oxfmt": "^0.67.0",
