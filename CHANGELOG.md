@@ -32,4 +32,12 @@
 
 - **Did:** `CartSummary` (sticky header, `selectCartCount`/`selectCartTotal` via separate `useSelector` calls = partial updates: ProductList doesn't re-render on cart changes); `CartPanel` (items from `selectCartItems`, "−"/"+" → `setQuantity`, Remove → `removeItem`, total at bottom); App layout header+main+aside. Verified: `pnpm test` 1 passed, `pnpm lint` 0/0, `pnpm format` clean. Commit `94e4040`.
 - **Concepts explained:** One `useSelector` per slice value = component re-renders only when its own slice changes (the Feature 3 partial-updates requirement); quantity ≤ 0 removes the item.
-- **TODO:** Phase 4 — theme via Context (light/dark, `data-theme` on <html> in useEffect). Then Phase 5 — cart persistence to localStorage. Styling pass with CSS variables for both themes."}
+- **TODO:** Phase 4 — theme via Context (light/dark, `data-theme` on <html> in useEffect). Then Phase 5 — cart persistence to localStorage. Styling pass with CSS variables for both themes.
+
+## 2026-12-28 — Context vs store: theme in Context, cart in the store (Feature 6 rationale)
+
+- **Did:** Context-vs-store decision resolved; this entry doubles as the Feature 6 written rationale.
+- **Options considered:** A — theme in React Context, cart in the Redux store (what TASK.md prescribes) vs B — theme also in the store. Criteria: change frequency, number of consumers, and the fact that Context has **no selective subscription** — every consumer re-renders on any value change. Reading: `docs/context-api.md` → Understanding Context API.
+- **Decision & justification:** Chose **A** — student's own words: the theme changes rarely and is needed app-wide, while the cart lives in the Redux store because Context has no selective subscription, so every cart change would re-render all context consumers.
+- **Concepts explained:** Context = broadcast to all consumers (fine for rarely-changing global UI state like theme); store = selective subscriptions via selectors (needed for frequently-changing state like the cart).
+- **TODO:** Implement `ThemeContext` + `ThemeProvider` + `useTheme`, `data-theme` on `<html>` in useEffect (only allowed direct DOM access), toggle in header, wrap in main.tsx."}
