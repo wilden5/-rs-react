@@ -46,4 +46,12 @@
 
 - **Did:** `src/context/ThemeContext.tsx` (`createContext`, `ThemeProvider` with `useState<'light'|'dark'>`, `useEffect` setting `document.documentElement.dataset.theme` — the only allowed direct DOM access, `useTheme` hook with null-guard); `ThemeToggle` button in header; `<ThemeProvider>` wraps App in `main.tsx`; smoke test now wraps App in both Provider and ThemeProvider. CSS already theme-aware via `[data-theme='dark']` variables. Verified: `pnpm test` 1 passed, `pnpm lint` 0/0, `pnpm format` clean. Commit `a75e90d`.
 - **Concepts explained:** Context value change re-renders all consumers — fine for rarely-changing theme; tests must wrap components in every provider they depend on.
-- **TODO:** Phase 5 — cart persistence to localStorage (decision point: RTK persist middleware vs `store.subscribe` vs custom hook). Then unit tests + E2E."}
+- **TODO:** Phase 5 — cart persistence to localStorage (decision point: RTK persist middleware vs `store.subscribe` vs custom hook). Then unit tests + E2E.
+
+## 2026-12-28 — Cart persistence: `preloadedState` + `store.subscribe` in store.ts
+
+- **Did:** Persistence-approach decision resolved before implementing.
+- **Options considered:** A — `redux-persist` middleware (auto save/rehydrate, extra dependency, serialization magic) vs B — manual `preloadedState` from localStorage + `store.subscribe` writer in `store.ts` vs C — custom hook syncing store→localStorage in the UI layer. Criteria: where the sync logic lives, rehydration on load, testability, extra dependencies. Reading: `docs/state-management.md` → RTK docs (`configureStore`, `preloadedState`, `subscribe`).
+- **Decision & justification:** Chose **B** — student's own words: no extra dependency and no redux-persist serialization pitfalls; sync logic stays at store configuration, not smeared across UI components; easiest to test.
+- **Concepts explained:** `preloadedState` merges into initial state at store creation (rehydration); `store.subscribe(listener)` fires on every dispatch — the place to persist.
+- **TODO:** Implement in `store.ts`: read `localStorage.getItem('cart')` (try/catch) as preloadedState for the cart slice; `store.subscribe(() => localStorage.setItem('cart', JSON.stringify(store.getState().cart)))` in try/catch. Verify reload keeps the cart."}
