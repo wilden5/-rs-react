@@ -4,6 +4,8 @@ import { fetchFailure, fetchStart, fetchSuccess } from './store/productsSlice.ts
 import { useEffect } from 'react';
 import { fetchProducts } from './api/fakeStore.ts';
 import ProductList from './components/ProductList.tsx';
+import CartPanel from './components/CartPanel.tsx';
+import CartSummary from './components/CartSummary.tsx';
 
 export function App() {
   const dispatch = useDispatch<AppDispatch>();
@@ -21,9 +23,15 @@ export function App() {
   }, [dispatch]);
 
   return (
-    <main>
-      <h1>Mini-shop</h1>
-      <ProductList />
-    </main>
+    <>
+      <header style={{ position: 'sticky', top: 0 }}>
+        <CartSummary />
+      </header>
+      <main>
+        <h1>Mini-shop</h1>
+        <ProductList />
+        <CartPanel />
+      </main>
+    </>
   );
 }
