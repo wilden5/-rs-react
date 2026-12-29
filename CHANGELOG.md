@@ -15,3 +15,9 @@
 - **Decision & justification:** Chose **B** — cart item stores the full product object plus `quantity`; count/total computed by **memoized selectors** (`createSelector`) from items; products live in a separate `productsSlice`. Student's own words: single source of truth without total desync, cart restored from localStorage shows names/prices immediately without waiting for the catalog fetch, and it fully covers the "products + cart in the store" requirement.
 - **Concepts explained:** `createSelector` (RTK re-exports reselect) memoizes derived values; server data (products) can still live in the store as a slice with status (idle/loading/success/error).
 - **TODO:** Phase 1 implementation: install libs, `types/product.ts`, `cartSlice` (addItem/removeItem/setQuantity with full product payload), `productsSlice` (items + status), `store.ts`, `<Provider>` in main.tsx.
+
+## 2026-12-28 — Phase 1 done: RTK store wired with Provider
+
+- **Did:** Installed `@reduxjs/toolkit` + `react-redux`. `src/types/product.ts` (`Product`, `CartItem`); `cartSlice` — `addItem` (полный product + quantity, инкремент если есть), `removeItem`, `setQuantity` (≤0 удаляет), memoized `selectCartItems/Count/Total` через `createSelector`; `productsSlice` — items + status idle/loading/success/error + `fetchStart/Success/Failure`; `store.ts` — `configureStore` + exported `RootState`/`AppDispatch`; `main.tsx` — `<Provider store={store}>`. Verified: `pnpm test` 1 passed, `pnpm lint` 0/0, `pnpm format` clean. Commit `bcc0644`.
+- **Concepts explained:** `createSlice` генерирует actions+reducer; Immer внутри позволяет «мутировать» черновик; `createSelector` = мемоизированные производные значения; `Provider` прокидывает стор через React Context сам.
+- **TODO:** Phase 2 — fetch products (FakeStore API) into `productsSlice` + product list UI with "Add to cart".
