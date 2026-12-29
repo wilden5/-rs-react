@@ -72,4 +72,10 @@
 
 - **Did:** `test-utils.tsx` (`renderWithProviders` — fresh `createAppStore()` per test + Provider + ThemeProvider); `cartSlice.test.ts` (5: add new/existing, setQuantity incl. ≤0-removes, remove, selectors count/total); `store.test.ts` (2: rehydration from localStorage, subscribe-writes-on-dispatch); `ThemeContext.test.tsx` (3: default light + dataset, toggle to dark, throws outside provider); `ProductCard`/`CartPanel`/`ThemeToggle` tests (dispatch effects on store, qty +/-, remove, theme toggle); `App.test.tsx` (2 flows with `vi.mock` of fakeStore api). Result: 15/15 pass; coverage statements 92.38 / branches 67.74 / functions 92.85 / lines 93.25 — thresholds (80/50/50/80) met, `pnpm coverage` exits 0.
 - **Concepts explained:** Arrange-Act-Assert with a pre-seeded store (dispatch before render) instead of preloadedState plumbing in tests; `screen` must be imported from RTL; error-message assertions need exact strings.
-- **TODO:** Feature 9 — Playwright E2E: add to cart, change quantity, cart persists across reload, theme toggle. Then verify PR/deploy."}
+- **TODO:** Feature 9 — Playwright E2E: add to cart, change quantity, cart persists across reload, theme toggle. Then verify PR/deploy.
+
+## 2026-12-28 — Feature 9 done: 4 Playwright E2E green
+
+- **Did:** `e2e/shop.spec.ts` (example spec removed) — 4 journeys with `page.route('**/fakestoreapi.com/**')` mock in `beforeEach`: add to cart updates header count/total, quantity +/− in cart panel, cart survives `page.reload()` via localStorage, theme toggle flips `data-theme` on `<html>`. Debug note: initial glob `**fakestoreapi.com` did not match the request URL and tests hit the real API — fixed to `**/fakestoreapi.com/**`. Result: `pnpm e2e` 4/4 passed (build + preview on :4173, headless Chromium).
+- **Concepts explained:** Playwright glob needs `**/host/**` form to match scheme+path; each test gets a fresh browser context (clean localStorage); E2E asserts visible behavior + URL/attributes.
+- **TODO:** Final full check (`test`, `lint`, `format`, `coverage`, `e2e`, `build`), commit, push, PR `state-management_wilden5` → `state-management` with live link."}
