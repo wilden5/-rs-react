@@ -15,6 +15,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App.tsx';
+import { Provider } from 'react-redux';
+import { store } from './store/store.ts';
+import './styles.css';
+import { ThemeProvider } from './context/ThemeContext.tsx';
 
 const rootElement = document.querySelector('#root');
 if (!rootElement) {
@@ -22,7 +26,11 @@ if (!rootElement) {
 }
 
 createRoot(rootElement).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
+  <Provider store={store}>
+    <ThemeProvider>
+      <StrictMode>
+        <App />
+      </StrictMode>
+    </ThemeProvider>
+  </Provider>,
 );
