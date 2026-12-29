@@ -40,4 +40,10 @@
 - **Options considered:** A — theme in React Context, cart in the Redux store (what TASK.md prescribes) vs B — theme also in the store. Criteria: change frequency, number of consumers, and the fact that Context has **no selective subscription** — every consumer re-renders on any value change. Reading: `docs/context-api.md` → Understanding Context API.
 - **Decision & justification:** Chose **A** — student's own words: the theme changes rarely and is needed app-wide, while the cart lives in the Redux store because Context has no selective subscription, so every cart change would re-render all context consumers.
 - **Concepts explained:** Context = broadcast to all consumers (fine for rarely-changing global UI state like theme); store = selective subscriptions via selectors (needed for frequently-changing state like the cart).
-- **TODO:** Implement `ThemeContext` + `ThemeProvider` + `useTheme`, `data-theme` on `<html>` in useEffect (only allowed direct DOM access), toggle in header, wrap in main.tsx."}
+- **TODO:** Implement `ThemeContext` + `ThemeProvider` + `useTheme`, `data-theme` on `<html>` in useEffect (only allowed direct DOM access), toggle in header, wrap in main.tsx.
+
+## 2026-12-28 — Phase 4 done: theme via Context
+
+- **Did:** `src/context/ThemeContext.tsx` (`createContext`, `ThemeProvider` with `useState<'light'|'dark'>`, `useEffect` setting `document.documentElement.dataset.theme` — the only allowed direct DOM access, `useTheme` hook with null-guard); `ThemeToggle` button in header; `<ThemeProvider>` wraps App in `main.tsx`; smoke test now wraps App in both Provider and ThemeProvider. CSS already theme-aware via `[data-theme='dark']` variables. Verified: `pnpm test` 1 passed, `pnpm lint` 0/0, `pnpm format` clean. Commit `a75e90d`.
+- **Concepts explained:** Context value change re-renders all consumers — fine for rarely-changing theme; tests must wrap components in every provider they depend on.
+- **TODO:** Phase 5 — cart persistence to localStorage (decision point: RTK persist middleware vs `store.subscribe` vs custom hook). Then unit tests + E2E."}
