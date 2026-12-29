@@ -1,7 +1,7 @@
 import type { CartItem, Product } from '../types/product.ts';
 import { createSelector, createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-interface CartState {
+export interface CartState {
   items: CartItem[];
 }
 
