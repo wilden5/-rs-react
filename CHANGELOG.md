@@ -26,4 +26,10 @@
 
 - **Did:** `src/api/fakeStore.ts` (`fetchProducts` with signal + error wrapping); fetch effect in `App` dispatching `fetchStart/Success/Failure` (deps `[dispatch]` only — status-guard removed after diagnosing an infinite-loading bug: StrictMode double-effect aborted the first request and the guard blocked the refetch, leaving status stuck at `loading`); `ProductList` (loading/error/list via `useSelector`), `ProductCard` (props destructured correctly, Add-to-cart dispatches `addItem`); smoke test fixed by wrapping `<App/>` in `<Provider store={store}>` + `vi.mock` of the api module (no network in unit tests). Verified: `pnpm test` 1 passed, `pnpm lint` 0/0, `pnpm format` clean. Commit `c67d6e1`.
 - **Concepts explained:** `useSelector`/`useDispatch` need the redux `Provider`; effects that fire one fetch per mount should depend on stable values only — guard-by-status + StrictMode double-run + abort = stuck loading.
-- **TODO:** Phase 3 — cart UI: summary (count/total via memoized selectors), cart panel with quantity +/- and remove."}
+- **TODO:** Phase 3 — cart UI: summary (count/total via memoized selectors), cart panel with quantity +/- and remove.
+
+## 2026-12-28 — Phase 3 done: cart UI (summary + panel with quantity controls)
+
+- **Did:** `CartSummary` (sticky header, `selectCartCount`/`selectCartTotal` via separate `useSelector` calls = partial updates: ProductList doesn't re-render on cart changes); `CartPanel` (items from `selectCartItems`, "−"/"+" → `setQuantity`, Remove → `removeItem`, total at bottom); App layout header+main+aside. Verified: `pnpm test` 1 passed, `pnpm lint` 0/0, `pnpm format` clean. Commit `94e4040`.
+- **Concepts explained:** One `useSelector` per slice value = component re-renders only when its own slice changes (the Feature 3 partial-updates requirement); quantity ≤ 0 removes the item.
+- **TODO:** Phase 4 — theme via Context (light/dark, `data-theme` on <html> in useEffect). Then Phase 5 — cart persistence to localStorage. Styling pass with CSS variables for both themes."}
